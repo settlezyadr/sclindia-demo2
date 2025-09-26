@@ -18,7 +18,6 @@
             font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
             color: #213247;
             font-size: 17px;
-            /* Increased base size */
             line-height: 1.7;
             background-color: #a7a3a37a;
         }
@@ -26,45 +25,44 @@
         /* Topbar */
         .topbar {
             background: #fff;
-            padding: 20px 0;
+            padding: 15px 0;
             border-bottom: 1px solid rgba(33, 50, 71, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
         .logo img {
-            height: 50px
+            height: 50px;
+            max-width: 100%;
         }
 
         /* Headings */
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6 {
+        h1, h2, h3, h4, h5, h6 {
             font-weight: 700;
             color: rgb(112, 15, 33);
         }
 
         h1 {
-            font-size: 2.5rem
+            font-size: 2.5rem;
         }
 
         h2 {
-            font-size: 2rem
+            font-size: 2rem;
         }
 
         h3 {
-            font-size: 1.6rem
+            font-size: 1.6rem;
         }
 
         p {
-            font-size: 1rem
+            font-size: 1rem;
         }
 
         /* Hero */
         .hero {
-            background: linear-gradient(180deg, #fff, #f9fbfc);
-            padding: 72px 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(249,251,252,0.8)), url('gallery-8.jpeg') center/cover no-repeat;
+            padding: 60px 0;
         }
 
         .hero-card {
@@ -74,7 +72,7 @@
         }
 
         .hero-card .left {
-            padding: 48px
+            padding: 40px;
         }
 
         .hero-cta {
@@ -85,28 +83,32 @@
             font-weight: 700;
             font-size: 1rem;
             transition: all 0.3s ease;
+            display: inline-block;
         }
 
         .hero-cta:hover {
             background: #8c0f29;
+            text-decoration: none;
+            color: #fff;
         }
 
         /* Section spacing */
         section {
-            padding: 64px 0;
+            padding: 50px 0;
         }
 
         .intro {
-            padding: 64px 0 48px
+            padding: 50px 0 40px;
         }
 
         /* Feature Cards */
         .feature-card {
             background: #fff;
             border-radius: 14px;
-            padding: 32px;
+            padding: 25px;
             box-shadow: 0 8px 22px rgba(33, 50, 71, 0.06);
             transition: transform .2s ease;
+            margin-bottom: 30px;
         }
 
         .feature-card:hover {
@@ -131,8 +133,9 @@
             border-radius: 12px;
             overflow: hidden;
             background: #fff;
-            padding: 24px;
+            padding: 20px;
             box-shadow: 0 8px 20px rgba(33, 50, 71, 0.05);
+            margin-bottom: 20px;
         }
 
         .venue-card h6 {
@@ -141,12 +144,13 @@
 
         /* Icon Boxes */
         .icon-box {
-            max-width: 380px;
+            max-width: 100%;
             background: #fff;
             border-radius: 14px;
-            padding: 28px;
+            padding: 25px;
             box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
             text-align: center;
+            margin-bottom: 30px;
         }
 
         .icon-box .icon {
@@ -165,10 +169,11 @@
         /* Phone Band */
         .phone-band {
             background: rgb(68 30 38);
-            padding: 18px 24px;
+            padding: 15px 20px;
             color: #fff;
             font-size: 1.1rem;
             border-radius: 6px;
+            margin: 30px 0;
         }
 
         /* Footer */
@@ -230,28 +235,10 @@
             color: rgba(255, 255, 255, 0.7);
         }
 
-        @media(min-width:992px) {
-            .hero {
-                padding: 64px 0
-            }
-
-            .hero-card .left {
-                flex: 0 0 60%
-            }
-
-            .hero-card .right {
-                flex: 1;
-                background-size: cover;
-                background-position: center
-            }
-        }
-
         .icon-boxes {
             display: flex;
             gap: 20px;
-            /* space between boxes */
             flex-wrap: wrap;
-            /* allow wrap on smaller screens */
             justify-content: center;
         }
 
@@ -296,7 +283,6 @@
                 opacity: 0;
                 transform: translateY(20px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -314,12 +300,10 @@
                 opacity: 0.7;
                 transform: scale(0.95) translateY(5px);
             }
-
             50% {
                 opacity: 1;
                 transform: scale(1.05) translateY(0);
             }
-
             100% {
                 opacity: 0.7;
                 transform: scale(0.95) translateY(5px);
@@ -338,47 +322,167 @@
                 transform: scale(0.9);
                 opacity: 0.8;
             }
-
             50% {
                 transform: scale(1.15);
                 opacity: 1;
             }
-
             100% {
                 transform: scale(0.9);
                 opacity: 0.8;
             }
         }
+
+        /* Mobile Navigation */
+        .navbar-toggler {
+            border: none;
+            padding: 5px 10px;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 0, 0, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            body {
+                font-size: 16px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            .hero {
+                padding: 40px 0;
+            }
+            
+            .hero-card .left {
+                padding: 30px 20px;
+            }
+            
+            section {
+                padding: 40px 0;
+            }
+            
+            .intro {
+                padding: 40px 0 30px;
+            }
+            
+            .feature-card, .icon-box {
+                padding: 20px;
+            }
+            
+            .phone-band {
+                font-size: 1rem;
+                padding: 12px 15px;
+            }
+            
+            .logo img {
+                height: 40px;
+            }
+            
+            .topbar {
+                padding: 10px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .hero {
+                padding: 30px 0;
+            }
+            
+            .hero-card .left {
+                padding: 20px 15px;
+            }
+            
+            section {
+                padding: 30px 0;
+            }
+            
+            .icon-boxes {
+                gap: 15px;
+            }
+            
+            .icon-box {
+                padding: 15px;
+            }
+            
+            .phone-band {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Demo banner */
+        .demo-banner {
+            background: #f4b400;
+            color: #000;
+            padding: 10px 0;
+            text-align: center;
+            font-weight: 600;
+        }
     </style>
 </head>
 
 <body>
-    <marquee behavior="" direction="">This is only for demonstration purposes</marquee>
+    <div class="demo-banner">This is only for demonstration purposes</div>
+    
     <header class="topbar">
-        <div class="container d-flex align-items-center justify-content-between">
-            <div class="d-flex align-items-center gap-3">
-                <div class="logo"><img src="logo-1-500x100.png" alt="logo" style="height:80px;object-fit:contain"></div>
-                <nav class="d-none d-md-flex gap-3 align-items-center" style="margin-left: 15em">
-                    <a href="#" class="text-decoration-none text-dark">About Us</a>
-                    <a href="#" class="text-decoration-none text-dark">Calendar</a>
-                    <a href="#" class="text-decoration-none text-dark">Sponsors</a>
-                    <a href="#" class="text-decoration-none text-dark">Contact Us</a>
-                </nav>
-            </div>
-            <div>
-                <a class="btn btn-sm btn-outline-primary me-2" href="#">Register</a>
-            </div>
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light p-0">
+                <div class="container-fluid p-0">
+                    <a class="navbar-brand p-0" href="#">
+                        <div class="logo"><img src="logo-1-500x100.png" alt="logo" style="height:60px;object-fit:contain"></div>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="#">About Us</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="#">Calendar</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="#">Sponsors</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="#">Contact Us</a>
+                            </li>
+                            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                                <a class="btn btn-sm btn-outline-primary" href="#">Register</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
         </div>
     </header>
 
     <main>
         <!-- HERO -->
-        <section class="hero" style="background:url('gallery-8.jpeg') center/cover no-repeat; position:relative;">
+        <section class="hero">
             <div class="container">
-                <div class="hero-card bg-white bg-opacity-75 p-5 rounded-4">
+                <div class="hero-card bg-white bg-opacity-75 p-3 p-md-5 rounded-4">
                     <div class="left text-center">
                         <div class="mb-3">
-                            <!-- <i class="fas fa-balance-scale"></i> -->
                             <h5 style="color: black;">
                                 5th Edition
                             </h5>
@@ -386,40 +490,43 @@
                         <h1 class="display-6 fw-bold legal-animate">
                             Biennial International Conference on Construction Law & Arbitration
                         </h1>
-                        <p class="mb-3 text-muted" style="color: rgb(0, 0, 0); font-weight: bold;">5-7 December 2025,
-                            Delhi</p>
-
+                        <p class="mb-3 text-muted" style="color: rgb(0, 0, 0); font-weight: bold;">5-7 December 2025, Delhi</p>
+                        <a href="#" class="hero-cta">Register Now</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <div class="icon-boxes mt-5">
-            <div class="icon-box">
-                <div class="icon">
-                    <i class="fab fa-researchgate"></i>
+        <div class="container">
+            <div class="row justify-content-center mt-5">
+                <div class="col-lg-5 col-md-6 mb-4">
+                    <div class="icon-box">
+                        <div class="icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h5>Register Here</h5>
+                        <p>
+                            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Doloremque inventore, neque rem delectus
+                            iusto nostrum consectetur itaque aperiam praesentium velit earum expedita cum mollitia omnis fuga
+                            quisquam soluta eum sit?
+                        </p>
+                    </div>
                 </div>
-                <h5>Register Here</h5>
-                <p>
-                    Lorem ipsum, dolor sit amet consectetur adipisicing elit. Doloremque inventore, neque rem delectus
-                    iusto nostrum consectetur itaque aperiam praesentium velit earum expedita cum mollitia omnis fuga
-                    quisquam soluta eum sit?
-                </p>
-            </div>
-
-            <div class="icon-box">
-                <div class="icon">
-                    <i class="fas fa-tachometer-alt"></i>
+                <div class="col-lg-5 col-md-6 mb-4">
+                    <div class="icon-box">
+                        <div class="icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h5>Sponsor</h5>
+                        <p>
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae velit nesciunt doloremque voluptates
+                            eum ipsum, illo modi, officia possimus culpa repellendus quaerat iusto. Officia similique nisi
+                            incidunt quis consectetur ut.
+                        </p>
+                    </div>
                 </div>
-                <h5>Sponsor</h5>
-                <p>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae velit nesciunt doloremque voluptates
-                    eum ipsum, illo modi, officia possimus culpa repellendus quaerat iusto. Officia similique nisi
-                    incidunt quis consectetur ut.
-                </p>
             </div>
         </div>
-
 
         <!-- INTRO -->
         <section class="intro">
@@ -433,54 +540,41 @@
                         similique omnis, aperiam amet, laudantium quod numquam necessitatibus fugit distinctio.</p>
                 </div>
 
-                <section class="features-section-two alternate">
-                    <div class="auto-container">
-                        <!-- Feature Block Seven -->
-                        <div class="feature-block-seven">
-                            <div class="row clearfix">
-                                <div class="image-column col-lg-6 col-md-12 col-sm-12">
-                                    <div class="inner-column wow fadeInLeft animated" data-wow-delay="0ms"
-                                        data-wow-duration="1500ms"
-                                        style="visibility: visible; animation-duration: 1500ms; animation-delay: 0ms; animation-name: fadeInLeft;">
-                                        <figure class="image-box"><a href="https://dhcdiac.nic.in/" target="_blank"><img
-                                                    src="Ratan-K-Singh.png" alt=""></a></figure>
-                                    </div>
+                <div class="feature-block-seven mb-5">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-6 col-md-12">
+                            <div class="inner-column">
+                                <figure class="image-box text-center">
+                                    <a href="https://dhcdiac.nic.in/" target="_blank">
+                                        <img src="Ratan-K-Singh.png" alt="Ratan K Singh" class="img-fluid rounded">
+                                    </a>
+                                </figure>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-12">
+                            <div class="inner-column">
+                                <div class="sec-title">
+                                    <h2>Ratan K Singh FCIArb</h2>
                                 </div>
-                                <div class="content-column col-lg-6 col-md-12 col-sm-12">
-                                    <div class="inner-column wow fadeInRight animated" data-wow-delay="0ms"
-                                        data-wow-duration="1500ms"
-                                        style="visibility: visible; animation-duration: 1500ms; animation-delay: 0ms; animation-name: fadeInRight;">
-                                        <!-- Sec Title -->
-                                        <div class="sec-title">
-
-                                            <h2>Ratan K Singh FCIArb</h2>
-                                        </div>
-                                        <div class="text">Chairman, SCL-India
-                                            Senior advocate, International Member, Keating Chambers London
-                                            Ratan K. Singh is a Senior Advocate based in New Delhi and is also an
-                                            International Member of Keating Chambers, London. He is also Honorary
-                                            Professor of Law at Manipal Law School. Mr. Singh is Founder and Chairman of
-                                            India branch of Society of Construction Law–UK and Director of India branch
-                                            of Chartered Institute of Arbitrators–UK. Mr. Singh is also empanelled as an
-                                            Arbitrator on the panel of Singapore International Arbitration Center
-                                            (SIAC), Asian Institute of Alternate Dispute Resolution, Kuala Lumpur, Delhi
-                                            International Arbitration Center (DIAC) as well as Indian Council of
-                                            Arbitration (ICA) etc. Mr. Singh is a renowned Practitioner in the field of
-                                            Construction Law and Arbitration in India and abroad.</div>
-
-                                    </div>
+                                <div class="text">
+                                    <p>Chairman, SCL-India<br>
+                                    Senior advocate, International Member, Keating Chambers London</p>
+                                    <p>Ratan K. Singh is a Senior Advocate based in New Delhi and is also an
+                                    International Member of Keating Chambers, London. He is also Honorary
+                                    Professor of Law at Manipal Law School. Mr. Singh is Founder and Chairman of
+                                    India branch of Society of Construction Law–UK and Director of India branch
+                                    of Chartered Institute of Arbitrators–UK. Mr. Singh is also empanelled as an
+                                    Arbitrator on the panel of Singapore International Arbitration Center
+                                    (SIAC), Asian Institute of Alternate Dispute Resolution, Kuala Lumpur, Delhi
+                                    International Arbitration Center (DIAC) as well as Indian Council of
+                                    Arbitration (ICA) etc. Mr. Singh is a renowned Practitioner in the field of
+                                    Construction Law and Arbitration in India and abroad.</p>
                                 </div>
                             </div>
                         </div>
-
-
                     </div>
-                </section>
+                </div>
 
-                <!-- WHAT TO EXPECT -->
-
-
-                <!-- INSIGHTS -->
                 <div class="text-center mb-4">
                     <p class="text-muted">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aspernatur nemo
                         nesciunt eius modi esse fugit! Quibusdam, sit. Accusamus incidunt, ab voluptatem officiis rerum
@@ -490,16 +584,11 @@
                     </p>
                 </div>
 
-
-                <!-- CTA BAND -->
-
-
-                <div class="phone-band text-center mb-5">
+                <div class="phone-band text-center">
                     <div class="container">
                         <div>For more information contact: info@sclindia.org or visit: www.sclindia.org</div>
                     </div>
                 </div>
-
             </div>
         </section>
     </main>
@@ -508,7 +597,7 @@
     <footer>
         <div class="container">
             <div class="row">
-                <div class="col-md-4 mb-4">
+                <div class="col-lg-4 col-md-6 mb-4">
                     <h5>About SCL India</h5>
                     <p>The Society of Construction Law India (SCL-India) is a branch of the Society of Construction Law
                         (UK), dedicated to promoting the study and understanding of construction law in India.</p>
@@ -519,7 +608,7 @@
                         <a href="#"><i class="fab fa-instagram"></i></a>
                     </div>
                 </div>
-                <div class="col-md-2 mb-4">
+                <div class="col-lg-2 col-md-6 mb-4">
                     <h5>Quick Links</h5>
                     <ul>
                         <li><a href="#">Home</a></li>
@@ -529,7 +618,7 @@
                         <li><a href="#">Resources</a></li>
                     </ul>
                 </div>
-                <div class="col-md-3 mb-4">
+                <div class="col-lg-3 col-md-6 mb-4">
                     <h5>Events</h5>
                     <ul>
                         <li><a href="#">India ADR Week 2025</a></li>
@@ -538,7 +627,7 @@
                         <li><a href="#">Workshops</a></li>
                     </ul>
                 </div>
-                <div class="col-md-3 mb-4">
+                <div class="col-lg-3 col-md-6 mb-4">
                     <h5>Contact Us</h5>
                     <ul class="list-unstyled">
                         <li><i class="fas fa-map-marker-alt me-2"></i> New Delhi, India</li>
